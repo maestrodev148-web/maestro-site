@@ -29,11 +29,6 @@
   .mb-first-warn{background:rgba(255,255,255,.06);border-radius:10px;padding:12px 14px;}
   .mb-first-ok{font-size:.95rem;color:var(--muted,#9aa0ae);margin:14px 0 0 !important;text-align:center;}
 
-  /* APK: δεύτερη επιλογή, μαζεμένη — μπλοκάρεται από το Auto Blocker της Samsung. */
-  .mb-apk{margin-top:20px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px;}
-  .mb-apk summary{cursor:pointer;font-size:.98rem;color:var(--muted,#9aa0ae);padding:6px 0;}
-  .mb-apk summary:hover{color:#fff;}
-  .mb-apk-body{padding-top:14px;}
 </style>
 </head>
 <body>
@@ -129,34 +124,6 @@
               Έτοιμο. Θα δεις το εικονίδιο του Maestro στην αρχική σου οθόνη. Ανοίγει σαν κανονική
               εφαρμογή, χωρίς μπάρα διεύθυνσης.
             </p>
-
-            <!-- Το APK μπλοκάρεται από το Auto Blocker της Samsung (ενεργό από
-                 προεπιλογή). Μένει ως δεύτερη επιλογή, με τον σωστό δρόμο γύρω του. -->
-            <details class="mb-apk">
-              <summary data-uid="mobile.apk.toggle" data-voice-command="δείξε το αρχείο εγκατάστασης android">
-                Προτιμάς αρχείο εγκατάστασης (APK);
-              </summary>
-              <div class="mb-apk-body">
-                <a class="btn btn-ghost mb-btn"
-                   href="Maestro.apk"
-                   download="Maestro.apk"
-                   type="application/vnd.android.package-archive"
-                   data-uid="mobile.download.android"
-                   data-voice-command="κατέβασε το apk">
-                  ⬇️ Κατέβασε το APK (3 MB)
-                </a>
-                <p class="mb-note" style="margin-top:14px;">
-                  <strong>Σε Samsung</strong> ίσως δεις «Αποκλείστηκε άγνωστη εφαρμογή». Είναι
-                  προστασία του τηλεφώνου, όχι πρόβλημα του Maestro. Για να περάσει:
-                  <br>Ρυθμίσεις → Ασφάλεια και απόρρητο → <strong>Εργαλείο αυτόματου αποκλεισμού</strong> → απενεργοποίηση.
-                  <br><br>Αν σου φαίνεται μπελάς, <strong>χρησιμοποίησε το πράσινο κουμπί πιο πάνω</strong> —
-                  κάνει ακριβώς το ίδιο, χωρίς καμία ρύθμιση.
-                </p>
-                <p style="margin-top:10px;">
-                  <a href="android.html">Αναλυτικές οδηγίες εγκατάστασης →</a>
-                </p>
-              </div>
-            </details>
           </div>
 
           <!-- Υπολογιστής: QR -->
