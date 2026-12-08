@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Maestro — Επικοινωνία</title>
+  <meta name="description" content="Επικοινώνησε με τον Maestro: ερωτήσεις, προβλήματα, συνδρομές και προσωπικά δεδομένα." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .contact-mail { font-size: clamp(20px, 5vw, 30px); font-weight: 800; overflow-wrap: anywhere; user-select: all; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 8px; }
+    .contact-actions .btn { min-height: 52px; }
+    .legal .contact-actions a.btn-primary { color: var(--accent-ink); }
+    .legal .contact-actions a.btn-ghost { color: var(--text); }
+    .contact-status { min-height: 1.6em; }
+  </style>
+</head>
+<body>
+  <div class="legal">
+    <a class="back-home" href="index.html">← Πίσω στην αρχική</a>
+    <h1>Επικοινωνία</h1>
+    <p>Για ερωτήσεις, προβλήματα, συνδρομές ή τα προσωπικά σου δεδομένα, στείλε μας email εδώ:</p>
+
+    <p class="contact-mail" id="mail">maestrodev148@gmail.com</p>
+
+    <div class="contact-actions">
+      <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maestrodev148@gmail.com&amp;su=Maestro" target="_blank" rel="noopener">Γράψε μας με το Gmail</a>
+      <button class="btn btn-ghost" id="copy" type="button">Αντιγραφή του email</button>
+      <a class="btn btn-ghost" href="mailto:maestrodev148@gmail.com?subject=Maestro">Άνοιγμα στο πρόγραμμα email</a>
+    </div>
+    <p class="muted contact-status" id="status" role="status" aria-live="polite"></p>
+
+    <h2>Ποιο κουμπί να πατήσω;</h2>
+    <ul>
+      <li><strong>Έχεις Gmail:</strong> το πρώτο κουμπί ανοίγει ένα νέο μήνυμα, με τη διεύθυνσή μας ήδη γραμμένη.</li>
+      <li><strong>Έχεις άλλο email:</strong> πάτησε «Αντιγραφή του email» και επικόλλησέ το εκεί που γράφεις τα μηνύματά σου.</li>
+      <li><strong>Έχεις πρόγραμμα email στον υπολογιστή ή στο κινητό:</strong> το τρίτο κουμπί το ανοίγει. Αν δεν έχεις, μπορεί να ανοίξει μια κενή σελίδα.</li>
+    </ul>
+
+    <h2>Τι να μας γράψεις</h2>
+    <p>
+      Το email του λογαριασμού σου στον Maestro, αν έχεις, και με λίγα λόγια τι χρειάζεσαι ή τι δεν δούλεψε.
+      Μη μας στείλεις ποτέ κωδικό ή στοιχεία κάρτας. Θα απαντήσουμε το συντομότερο δυνατό.
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      var mail = document.getElementById('mail');
+      var status = document.getElementById('status');
+      function byHand() {
+        var range = document.createRange();
+        range.selectNodeContents(mail);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+        return ok;
+      }
+      function say(ok) {
+        status.textContent = ok ? 'Αντιγράφηκε. Επικόλλησέ το στον παραλήπτη του μηνύματός σου.' : 'Δεν αντιγράφηκε μόνο του. Η διεύθυνση είναι επιλεγμένη: πάτησε Ctrl και C.';
+      }
+      document.getElementById('copy').addEventListener('click', function () {
+        status.textContent = '';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(mail.textContent.trim()).then(function () { say(true); }, function () { say(byHand()); });
+        } else { say(byHand()); }
+      });
+    })();
+  </script>
+</body>
+</html>
