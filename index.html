@@ -314,8 +314,11 @@
        (/v1/stats/public — τρία σύνολα, τίποτα προσωπικό, ίδιες πηγές με την ιδιωτική σελίδα στατιστικών).
        Αν ο server δεν απαντήσει, η γραμμή μένει κρυφή — δεν δείχνουμε ποτέ νούμερο που δεν ξέρουμε. */
     (function () {
+      /* 9/12/2026, απόφαση ιδιοκτήτη: η γραμμή μένει κρυφή ώσπου τα νούμερα να μετρούν αληθινούς χρήστες
+         (σήμερα μετρά και δικές μας εγκαταστάσεις και δοκιμές). Για να ξαναφανεί: true. */
+      var SHOW_COUNTER = false;
       var el = document.getElementById('siteCounter');
-      if (!el) return;
+      if (!SHOW_COUNTER || !el) return;
       try {
         fetch('https://maestro-cloud-production.up.railway.app/v1/stats/public', { headers: { Accept: 'application/json' } })
           .then(function (r) { return r.ok ? r.json() : null; })
